@@ -40,3 +40,7 @@ python3 score6.py
 ```
 
 The run requests four workers and no time limit. It solves 512 histories. The plan command only checks readiness. The compact release omits raw per-step FEM outputs. Some development and plotting scripts require regenerated fields from earlier phases. The verified standalone route is `verify.py`. No experimental measurements or claims of transfer to other constitutive laws are included.
+
+## Transfer across modulus fractions
+
+Run `python phase6F/replay.py` for the two material-parameter panels and `python phase6F/figure11.py` to plot the second. The paired.npz arrays contain normalised paired inputs X and terminal ZZ differences Y (kPa) in the row order of diagnostic6E.csv followed by results/transfer.csv. Each panel includes 16 reused reference pairs. The ratio correction was proposed after inspecting the first panel. The [fixed protocol](phase6F/protocol.md) for the second covers 32 new combinations from four families at g = 0.45 and 0.70. The scaled estimator reduced mean error relative to the original predictor in 28 pairs. All four increases were late exchanges at g = 0.70 and De = 0.20. This checks parameter sensitivity within one constitutive model.
