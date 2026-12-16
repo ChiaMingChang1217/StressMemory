@@ -12,36 +12,39 @@ plt.rcParams.update({'font.family':'DejaVu Sans','font.size':7.3,'pdf.fonttype':
 f=plt.figure(figsize=(7.087,5.55))
 def head(x,y,c,t):
  f.text(x,y,c,weight='bold',color=teal,size=12);f.text(x+.037,y,t,size=8.6,weight='bold')
-head(.024,.942,'a','Changing the equilibrium modulus fraction')
-f.text(.974,.943,'32 pairs  /  4 families',ha='right',color=grey)
-a=f.add_axes([.185,.595,.775,.235])
-for i,(k,t,c,m) in enumerate(zip(['original','hybrid','corrected'],['Original','Hybrid','Scaled Hybrid'],[ink,violet,teal],['o','s','D'])):
- x=.24+.19*i
- f.add_artist(Line2D([x],[.883],marker=m,c=c,ms=4,transform=f.transFigure));f.text(x+.015,.876,t)
- for j,(g,r) in enumerate(z.groupby('g')):
-  y=1-j+.22*(1-i);avg=r[k].mean()
-  a.scatter(r[k],y+np.linspace(-.048,.048,len(r)),s=10,alpha=.48,color=c,marker=m,linewidth=0)
-  a.scatter(avg,y,marker=m,s=39,c=c,ec='white',lw=.7,zorder=4)
-  a.text(101,y,f'{avg:.2f}',ha='right',va='center',weight='bold',color=c)
-a.axhspan(.51,1.46,color='#eef4f6',zorder=-3)
-a.set(yticks=[0,1],yticklabels=['g = 0.70','g = 0.45'],ylim=(-.48,1.48),xlabel='ZZ field RMSE (kPa, logarithmic scale)',xscale='log',xlim=(.025,125))
-a.set_xticks([.03,.1,.3,1,3,10,30],['0.03','0.1','0.3','1','3','10','30'])
-a.minorticks_off();a.grid(axis='x',color='#d4e1e5',lw=.5);a.tick_params(length=2)
-f.text(.945,.835,'Mean',ha='right',size=6.6)
+
 for j,(g,r) in enumerate(z.groupby('g')):
- head(.023+.50*j,.434,'bc'[j],f'Paired change at g = {g:.2f}')
+ head(.023+.5*j,.944,'ab'[j],f'Error by estimator at g = {g:.2f}')
+ a=f.add_axes([.098+.49*j,.58,.366,.284])
+ a.set(yscale='log',ylim=(.03,80),xlim=(-.2,2.2))
+ a.set_xticks([0,1,2],['Original','Hybrid','Scaled Hybrid'])
+ a.set_yticks([.05,.1,.3,1,3,10,30],['0.05','0.1','0.3','1','3','10','30'])
+ a.minorticks_off();a.tick_params(length=2)
+ if not j:a.set_ylabel('ZZ field RMSE (kPa)')
+ a.grid(axis='y',color='#dde7eb',lw=.5)
+ mat=r[['original','hybrid','corrected']].values
+ for row in mat:a.plot(range(3),row,lw=.67,color='#90acbb',alpha=.62)
+ a.plot(range(3),mat.mean(0),lw=1.75,color=ink,zorder=4)
+ for k,(c,m) in enumerate(zip([ink,violet,teal],['o','s','D'])):
+  a.scatter(np.repeat(k,len(r)),mat[:,k],s=10,c=c,marker=m,lw=.2,ec='white')
+  a.scatter(k,mat[:,k].mean(),s=39,marker=m,ec='white',color=c,lw=.7,zorder=5)
+  a.text(k,45,f'{mat[:,k].mean():.2f}',ha='center',va='center',weight='bold',size=7.3,color=c,bbox=dict(fc='white',ec='none',alpha=.9,pad=.5),zorder=6)
+f.text(.5,.492,'Thin lines connect the same pair across estimators. Dark lines connect arithmetic means over 16 pairs.',ha='center',color=grey)
+for j,(g,r) in enumerate(z.groupby('g')):
+ head(.023+.50*j,.434,'cd'[j],f'Relative change at g = {g:.2f}')
  a=f.add_axes([.144+.49*j,.115,.316,.26])
  for i,((de,w),q) in enumerate(r.groupby(['De','window'])):
   if i%2==0:a.axhspan(i-.5,i+.5,color='#eef4f6',zorder=-3)
   for k,(_,v) in enumerate(q.iterrows()):
    y=i+(k-1.5)*.175
    col=red if v.vs_original>0 else teal
-   a.hlines(y,0,v.vs_original,color=col,lw=.85)
-   a.scatter(v.vs_original,y,s=13,c=col,marker='D' if w=='L' else 'o',ec='white',lw=.3,zorder=3)
+   a.hlines(y,0,100*v.vs_original/v.original,color=col,lw=.85)
+   a.scatter(100*v.vs_original/v.original,y,s=13,c=col,marker='D' if w=='L' else 'o',ec='white',lw=.3,zorder=3)
  a.axvline(0,color=ink,lw=.75)
- a.set(xlim=(-20,3),xticks=[-20,-15,-10,-5,0],ylim=(3.5,-.5),yticks=range(4),yticklabels=['0.1   Early','0.1   Late','0.2   Early','0.2   Late'],xlabel='Scaled Hybrid − original (kPa)')
+ a.set(xlim=(-110,115),xticks=[-100,-50,0,50,100],ylim=(3.5,-.5),yticks=range(4),yticklabels=['0.1   Early','0.1   Late','0.2   Early','0.2   Late'],xlabel='Change from original RMSE (%)')
  a.tick_params(length=2,labelsize=6.9)
  a.text(-.39,1.04,'De    Window',transform=a.transAxes,size=6.6,color=grey)
-f.text(.5,.016,'Each row shows families 305–308 from top to bottom. Orange marks higher error after scaling relative to Original.',size=6.6,ha='center',color=grey)
+f.text(.5,.016,'Within each condition, families 305–308 run from top to bottom. Orange indicates an increase in error.',size=6.6,ha='center',color=grey)
 for ext in ['pdf','jpg','tif']:f.savefig('Fig11.'+ext,dpi=140 if ext=='jpg' else 600,**({'pil_kwargs':{'compression':'tiff_lzw'}} if ext=='tif' else {}))
+
 
