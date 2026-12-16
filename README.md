@@ -49,3 +49,9 @@ Run `python phase6F/figure7.py` to rebuild the paired timing figure from the pha
 ## Publication figures
 
 The final plates use the scripts in artwork (1–6 and 8–10, with S1 produced by plate6.py) and phase6F (7 and 11). For example, run `python artwork/plate9_10.py`. Each writes vector PDF, TIFF and JPEG previews next to the source script. Figure 1 uses pre-rendered schematic slabs, with the simulation fields and flux coefficients in slabs.npz. Its extrusion is illustrative. The other scripts use stored numerical sources. Use the artwork scripts in preference to the earlier plotting routines.
+
+## Elastic control and figure numbering
+
+Run `python elastic_control/control.py` to generate the matched terminal comparison. The compact terminal arrays contain 72 matched pairs (nine flux families, two windows and four constitutive settings). Concentration is dimensionless. Stress channels are in MPa before conversion. The elastic case suppresses the relaxing branch at fixed equilibrium modulus. Concentration can change through coupling.
+
+For the condensed manuscript the eight figures correspond in order to plate1, plate2, elastic_control/control, phase6F/figure7, plate4, plate6 (branch interaction), plate9_10 (held-out comparison), and phase6F/figure11. Supplementary figures S1–S5 correspond to plate6 (refinement), plate3, plate5, plate8, and plate9_10 (amplitude overshoot). Script names retain the development numbering.
