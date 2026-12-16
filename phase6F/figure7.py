@@ -47,7 +47,7 @@ t(.029,.679,'Family 24   /   signed concentration gap, A − B (% of C*)',7.3,mu
 a=ax(.502,.681,.425,.012);a.imshow(np.linspace(0,1,256)[None],cmap=cm,aspect='auto',extent=(-8,8,0,1));a.set_yticks([]);a.spines[:].set_visible(False);a.set_xticks([-8,-4,0,4,8])
 line(.022,.642,.978,.642)
 
-head(.023,.602,'b','Pairs distinguishable from either frame alone')
+head(.023,.602,'b','Both frames resolve the pair independently')
 t(.195,.575,'Early exchange',7,teal,'bold');t(.60,.575,'Late exchange',7,org,'bold');t(.974,.602,'One square per family',7.1,mut,h='right')
 ix=np.lexsort((d.family,d.window))
 for j in [0,1]:
@@ -59,12 +59,12 @@ for j in [0,1]:
   v=valid[ix[40*l:40*(l+1)]]
   x=.18+.409*l
   z=ax(x,y-.005,.305,.026);z.axis('off')
-  z.scatter(np.arange(40),np.zeros(40),marker='s',s=11,c=np.where(v,cols[l],'#d9e3e7'),lw=0)
+  z.scatter(np.arange(40),np.zeros(40),marker='s',s=12,c=np.where(v,cols[l],'#d9e3e7'),lw=0)
   z.set_xlim(-.7,39.7)
   t(x+.312,y,str(v.sum())+'/40',7.1,cols[l],'bold')
 line(.022,.48,.978,.48)
-head(.023,.443,'c','Error changes in all 80 pairs')
-head(.54,.443,'d','Error shifts by window')
+head(.023,.443,'c','ZZ error rises in all 80 pairs')
+head(.54,.443,'d','Changes by exchange window')
 a=ax(.093,.109,.397,.276);a.axvspan(-.7,0,color='#eaf5f2');a.axvspan(0,.83,color='#fcf2e8');a.axvline(0,color=mut,ls='--',lw=.75)
 a.set(xlim=(-.7,.83),ylim=(.25,95),yscale='log',xlabel='Change in YY RMSE (Pa)',ylabel='Change in ZZ RMSE (Pa)')
 a.set_yticks([.5,1,2,5,10,20,50],['0.5','1','2','5','10','20','50']);a.minorticks_off()
@@ -87,5 +87,6 @@ for j,k in enumerate(['YY','ZZ']):
   r.scatter(m.change_kPa*1000,h,marker='|',c=ink,s=45,zorder=4)
 t(.027,.026,'Change = (50% + 75%) − (25% + 75%). Negative values indicate lower error. Black bars show 95% bootstrap intervals for means.',6.55,mut)
 for ext in (['jpg','pdf','tif'] if True else ['jpg']):f.savefig('Fig7.'+ext,dpi=155 if ext=='jpg' else 600,**({'pil_kwargs':{'compression':'tiff_lzw'}} if ext=='tif' else {}))
+
 
 

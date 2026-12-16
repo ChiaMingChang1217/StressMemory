@@ -45,3 +45,7 @@ The run requests four workers and no time limit. It solves 512 histories. The pl
 
 Run `python phase6F/replay.py` for the two material-parameter panels and `python phase6F/figure11.py` to plot the second. The paired.npz arrays contain normalised paired inputs X and terminal ZZ differences Y (kPa) in the row order of diagnostic6E.csv followed by results/transfer.csv. Each panel includes 16 reused reference pairs. The ratio correction was proposed after inspecting the first panel. The [fixed protocol](phase6F/protocol.md) for the second covers 32 new combinations from four families at g = 0.45 and 0.70. The scaled estimator reduced mean error relative to the original predictor in 28 pairs. All four increases were late exchanges at g = 0.70 and De = 0.20. This checks parameter sensitivity within one constitutive model.
 Run `python phase6F/figure7.py` to rebuild the paired timing figure from the phase4 data. The upper image strip shows family 24. The two rows of squares show whether both individual frames separately resolve the pair.
+
+## Publication figures
+
+The final plates use the scripts in artwork (1–6 and 8–10, with S1 produced by plate6.py) and phase6F (7 and 11). For example, run `python artwork/plate9_10.py`. Each writes vector PDF, TIFF and JPEG previews next to the source script. Figure 1 uses pre-rendered schematic slabs, with the simulation fields and flux coefficients in slabs.npz. Its extrusion is illustrative. The other scripts use stored numerical sources. Use the artwork scripts in preference to the earlier plotting routines.

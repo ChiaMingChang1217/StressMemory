@@ -31,7 +31,7 @@ for j,(g,r) in enumerate(z.groupby('g')):
   a.text(k,45,f'{mat[:,k].mean():.2f}',ha='center',va='center',weight='bold',size=7.3,color=c,bbox=dict(fc='white',ec='none',alpha=.9,pad=.5),zorder=6)
 f.text(.5,.492,'Thin lines connect the same pair across estimators. Dark lines connect arithmetic means over 16 pairs.',ha='center',color=grey)
 for j,(g,r) in enumerate(z.groupby('g')):
- head(.023+.50*j,.434,'cd'[j],f'Relative change at g = {g:.2f}')
+ head(.023+.50*j,.434,'cd'[j],f'Scaled versus original at g = {g:.2f}')
  a=f.add_axes([.144+.49*j,.115,.316,.26])
  for i,((de,w),q) in enumerate(r.groupby(['De','window'])):
   if i%2==0:a.axhspan(i-.5,i+.5,color='#eef4f6',zorder=-3)
@@ -40,11 +40,12 @@ for j,(g,r) in enumerate(z.groupby('g')):
    col=red if v.vs_original>0 else teal
    a.hlines(y,0,100*v.vs_original/v.original,color=col,lw=.85)
    a.scatter(100*v.vs_original/v.original,y,s=13,c=col,marker='D' if w=='L' else 'o',ec='white',lw=.3,zorder=3)
- a.axvline(0,color=ink,lw=.75)
+ a.axvspan(0,115,color='#fdf1e6',alpha=.7,zorder=-1);a.axvline(0,color=ink,lw=.75)
  a.set(xlim=(-110,115),xticks=[-100,-50,0,50,100],ylim=(3.5,-.5),yticks=range(4),yticklabels=['0.1   Early','0.1   Late','0.2   Early','0.2   Late'],xlabel='Change from original RMSE (%)')
  a.tick_params(length=2,labelsize=6.9)
  a.text(-.39,1.04,'De    Window',transform=a.transAxes,size=6.6,color=grey)
 f.text(.5,.016,'Within each condition, families 305–308 run from top to bottom. Orange indicates an increase in error.',size=6.6,ha='center',color=grey)
 for ext in ['pdf','jpg','tif']:f.savefig('Fig11.'+ext,dpi=140 if ext=='jpg' else 600,**({'pil_kwargs':{'compression':'tiff_lzw'}} if ext=='tif' else {}))
+
 
 
