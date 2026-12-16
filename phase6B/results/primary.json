@@ -1,0 +1,10 @@
+{
+  "family_mean_change_kPa": -8.213482050146107,
+  "family_bootstrap_interval": [
+    -10.496087177110653,
+    -6.178729818327273
+  ],
+  "worsening": 2,
+  "misclassified": 0,
+  "pairs": 256
+}

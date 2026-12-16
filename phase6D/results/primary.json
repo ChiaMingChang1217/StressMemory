@@ -1,0 +1,37 @@
+{
+  "(32, 800)": {
+    "max_abs_hybrid_drift_kPa": 0.0,
+    "max_abs_change_drift_kPa": 0.0,
+    "vs_original_flips": 0,
+    "vs_envelope_flips": 0,
+    "wrong_draws": 0
+  },
+  "(32, 1600)": {
+    "max_abs_hybrid_drift_kPa": 0.10034336066445881,
+    "max_abs_change_drift_kPa": 0.1477669791445253,
+    "vs_original_flips": 0,
+    "vs_envelope_flips": 0,
+    "wrong_draws": 0
+  },
+  "(32, 3200)": {
+    "max_abs_hybrid_drift_kPa": 0.15327486058368933,
+    "max_abs_change_drift_kPa": 0.2220089505688767,
+    "vs_original_flips": 0,
+    "vs_envelope_flips": 0,
+    "wrong_draws": 0
+  },
+  "(48, 800)": {
+    "max_abs_hybrid_drift_kPa": 0.007796397556158574,
+    "max_abs_change_drift_kPa": 0.01637538827078089,
+    "vs_original_flips": 0,
+    "vs_envelope_flips": 0,
+    "wrong_draws": 0
+  },
+  "(64, 800)": {
+    "max_abs_hybrid_drift_kPa": 0.010480713883348258,
+    "max_abs_change_drift_kPa": 0.021691951993382474,
+    "vs_original_flips": 0,
+    "vs_envelope_flips": 0,
+    "wrong_draws": 0
+  }
+}

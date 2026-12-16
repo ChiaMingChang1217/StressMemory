@@ -1,0 +1,32 @@
+[
+  {
+    "g": 0.25,
+    "pairs": 16,
+    "original_kPa": 17.219050594615286,
+    "hybrid_kPa": 5.408125458067095,
+    "delta_kPa": -11.810925136548187,
+    "worse": 0,
+    "reversals_vs_baseline": 0,
+    "wrong_draws": 0
+  },
+  {
+    "g": 0.375,
+    "pairs": 16,
+    "original_kPa": 9.535499232737465,
+    "hybrid_kPa": 4.63944240625377,
+    "delta_kPa": -4.896056826483695,
+    "worse": 5,
+    "reversals_vs_baseline": 5,
+    "wrong_draws": 0
+  },
+  {
+    "g": 0.625,
+    "pairs": 16,
+    "original_kPa": 3.400193287858082,
+    "hybrid_kPa": 10.952954436804443,
+    "delta_kPa": 7.5527611489463595,
+    "worse": 12,
+    "reversals_vs_baseline": 12,
+    "wrong_draws": 0
+  }
+]

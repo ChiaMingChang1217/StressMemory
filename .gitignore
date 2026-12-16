@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+*.log
+*.err
+**/results/*_EA/
+**/results/*_EB/
+**/results/*_LA/
+**/results/*_LB/
+*.docx
+*.pdf
+.env
+*.lock
+*.tif
+*.jpg
+status.txt
+run_path.txt
